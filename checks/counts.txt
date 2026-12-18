@@ -1,0 +1,25 @@
+Paired contacts, cyclic contacts, anchors: (2, 8, [4, 4])
+Square patterns by price: [1, 24, 128, 72]
+Length, patterns, cores, assignments: 6 12 36 36
+Length, patterns, cores, assignments: 8 96 32 320
+Length, patterns, cores, assignments: 10 660 0 0
+Length, patterns, cores, assignments: 12 4224 0 0
+Schedules: 1073
+Path selections: 2408
+Selections giving 25 instead of 24: [(0, 1, 0, 1), (0, 1, 1, 0), (1, 0, 0, 1)]
+Rim, pair, covers, augmentations: 4 0 155 101
+Rim, pair, covers, augmentations: 4 1 155 101
+Rim, pair, covers, augmentations: 6 0 1536 2560
+Rim, pair, covers, augmentations: 6 1 1536 2560
+Example: rows, packing, price: 23 9 21
+Helper rim indices for the two savings: [[1, 0], [7, 4]]
+Mixed case: rows, packing, price: 25 10 24
+Automatic augmented packing: 10
+Rejected: foreign row
+Rejected: touch
+Rejected: packing size
+Rejected: face order
+Rejected: uncovered
+Rejected: excess
+Rejected: rim
+Rejected: core

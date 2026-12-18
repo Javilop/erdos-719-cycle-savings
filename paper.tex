@@ -1,0 +1,624 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=34mm,right=34mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Simultaneous savings on cycles of four-sets},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.20}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-cycle-savings}{\texttt{github.com/Javilop/erdos-719-cycle-savings}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\row}[1]{\binom{#1}{4}}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Simultaneous savings on\\cycles of four-sets\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+For families of four-sets we prove a criterion for the
+covering inequality of Aharoni and Zerbib~\cite{az}. The
+packing is given by independent choices on even cycles
+and on pairs of intersecting rows. We give local conditions
+under which several triples can be removed simultaneously
+from the cover. The proof considers a possible uncovered
+row. It would meet at most four of the removed triples,
+and the resulting choices can be made consistently even
+when they involve the same auxiliary cycle. This yields
+a polynomial-time alternative between a larger packing
+and a cover within the desired bound for the class in
+Theorem~1.
+
+\sect{1}{The inequality}
+Let $\F$ be any finite family of distinct four-sets, called
+\emph{rows}. A \emph{face} is a triple. Two rows touch if they
+share a face, including when equal. Otherwise they avoid
+each other. Write $\nu$ for the largest number of rows
+avoiding one another and $\tau$ for the fewest faces
+covering all rows by inclusion. Our target is
+\[
+                        \tau\le 3\nu.
+\]
+For a simple triple system take $\F$ to be the family of
+all tetrahedra, that is, four-sets with all four faces present.
+Deleting a cover leaves at most $\ex_3(n,K_4^{(3)})$ triples.
+Grouping the four faces of each packed tetrahedron into
+one part saves three parts. Thus this inequality suffices for
+the corresponding case of Erdős--Sauer~\cite{er,bloom,link}.
+The hypotheses here concern the packing of the given family.
+
+\newsec{2}{Packing data and the main criterion}
+Write $K+u$ for $K\cup\{u\}$ and abbreviate a set of
+points by juxtaposition. We use two types of domains.
+
+A \emph{cycle} $i$ consists of a two-point core $K_i$
+and a cyclic list of $2k_i$ distinct points outside $K_i$,
+with $k_i\ge2$. The list is the rim. Each rim edge $uv$
+gives a row $K_i\cup uv$. The two options consist of the
+rows on alternate edges, with $k_i$ rows per option.
+
+A \emph{pair} has two rows $H+x,H+y$, where $H$ is a
+triple and $x,y$ are distinct points outside it. Each row
+alone gives one option. All domain rows must belong to
+$\F$. Rows in different domains must avoid one another.
+The domains may share points. Write $p$ for the number
+of pairs, $m_c=\sum_i k_i$ for the sum over cycles and
+$m=m_c+p$. Any choice of options gives a packing of size $m$.
+
+\heading{Sides}
+For three consecutive rim points $x,u,h$ and an apex
+$A\in K_i$, call $Axuh$ a \emph{side} of $i$ with centre $u$
+if it belongs to $\F$. Include all such sides. A side is
+\emph{simple at $i$} if among the rows of all other domains
+together it touches at most one. We count rows individually.
+
+\heading{Theorem 1}
+For each $i$ let $c_i$ be the minimum number of faces
+covering the sides of $i$. At each cycle with $c_i>k_i$,
+assume at least one of the following conditions.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item All its sides are simple at that cycle.
+\item $c_i=k_i+1$ and there are two simple sides at that
+cycle with adjacent centres and different apices.
+\end{itemize}
+Then one
+can construct in polynomial time, from the explicit input,
+either a packing of size $m+1$ or a cover of size at most
+$3m$. In particular, if $m=\nu$, then $\tau\le 3\nu$.
+
+There is no bound on how many cycles have $c_i>k_i$.
+The test at a cycle with $c_i\le k_i$ imposes no condition
+on the outside contacts of its sides.
+
+\newsec{3}{Where a saving can be made}
+The initial faces of a cycle are $K_i+u$, one per rim point.
+Call a row a \emph{blocker} of a domain if it touches a
+row in each option. A cycle blocker that contains no
+initial face of that cycle must be a side. Indeed
+it cannot contain both core points, so it has one apex and
+three other points. The latter must contain edges of both
+parities, necessarily consecutive.
+
+For each pair the blockers are covered by three faces.
+They contain $H$, or consist of two points of $H$ and $x,y$.
+Buy $H$ and cover the latter three possibilities with two
+faces by pairing two of them. This is the basic pair
+argument of~\cite{prod}.
+
+\heading{Two adjacent sides}
+Suppose two simple sides on a cycle have adjacent centres
+and different apices. They avoid one another. Omit the
+centres from the rim, match the remaining path, and use
+both sides. This gives $k_i+1$ rows. A side touches just the
+two rows on the edges at its centre in this cycle. Hence
+this construction works also on four rim points.
+
+If each other domain has an option avoiding both sides,
+we have a packing of size $m+1$. Otherwise the two sides
+each touch exactly one outside row. These rows are in the
+same domain $j$, the \emph{helper}, and lie in opposite
+options there. We next show that one centre, denoted by $h$,
+lies in every helper row and in both contact faces.
+Denote the other centre by $u$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=0.76cm]
+\draw[ink,thick] (-.45,0)--(3.45,0);
+\draw[sea,very thick] (0,.34)--(2,.34);
+\draw[orange!75!black,very thick] (1,.68)--(3,.68);
+\foreach \x/\q in {0/x,1/u,2/h,3/z} {
+\fill[ink] (\x,0) circle (2.1pt);
+\node[below] at (\x,-.03) {$\q$};}
+\node[sea,left] at (0,.34) {$A$};
+\node[orange!75!black,right] at (3,.68) {$B$};
+\end{tikzpicture}
+
+{\small The two sides $Axuh$ and $Buhz$ on a rim segment.\\
+The saving will be at $u$, the centre next to the anchor $h$.}
+\end{center}
+
+\newsec{4}{The common anchor}
+Write the two sides temporarily as $Axyz$ and $Byzw$
+on consecutive points $x,y,z,w$, with core $AB$.
+In the first side the contact face with the helper is $xyz$
+or $Axz$. In the second it is $yzw$ or $Byw$.
+The two other faces of each side are already in rows of
+the source cycle. Such a face cannot belong to a row in
+another domain. In particular the outside contact is
+through a unique face.
+
+For a cyclic helper put $K=K_j$. Each of the two contact
+faces contains exactly one point of $K$. It must contain at
+least one, and two would give an initial face, touching
+two helper rows. For a paired helper with common triple
+$H$, each contact face contains exactly two points of $H$,
+as the side avoids the other end. Choose a two-subset
+$K$ of $H$ different from both two-subsets so obtained.
+This also gives exactly one point of $K$ in each contact face.
+This auxiliary choice may be made separately for each request.
+
+The helper row giving a contact is the contact face with
+the other point of $K$ added. That other point is outside
+the side. Neither $A$ nor $B$ can be in $K$. For example,
+if $A\in K$, the row giving the second contact is $Ayzw$
+or $AByw$, both touching a source row.
+
+If the points of $K$ used in the two contacts are distinct,
+they are $x$ and $w$, respectively, since each must be absent
+from the other side. But $Axz+w$ and $Byw+x$ each touch
+a source row. The remaining possibilities $xyz+w$ and
+$yzw+x$ give the same row, contradicting opposite options.
+
+Thus there is a common point $h$ of $K$ in both contact
+faces and it is one of $y,z$. It is called the anchor.
+In the notation of the figure the side $Buhz$ has outside
+contact face $uhz$, since $Buz$ misses $h$.
+The outside contact of $Axuh$ uses one of $xuh,Axh$.
+This also proves the claim of Section~3.
+
+\newsec{5}{A simultaneous removal theorem}
+Let $\BB$ be the union of all sides and all blockers of the
+paired domains. Mark any collection $R$ of rim positions
+$(i,u)$ by either of the following rules.
+
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item A fixed mark specifies a side centred at $u$ that touches
+no row in any other domain.
+\item A flexible mark specifies the two simple sides of
+Sections~3--4, with opposite contacts in a helper. Mark
+the centre $u$ other than the anchor $h$ and orient the
+mark towards $h$. The default is the side centred at $u$.
+The switch uses the side centred at $h$ instead.
+\end{itemize}
+
+On each rim require distinct marked points to have cyclic
+distance at least three. Flexible marks of the same parity
+on the same rim must point in the same cyclic direction.
+There are no restrictions between different rims.
+
+\heading{Theorem 2}
+Either there is a packing of size $m+1$ or every member
+of $\F\ol\BB$ contains an unmarked initial face. In particular
+if $m=\nu$, then
+\[
+             \tau(\F)\le 2m_c-|R|+\tau(\BB).
+\]
+In this expression $\tau(\varnothing)=0$. Any explicit
+cover of $\BB$ may be used in place of its optimum.
+The conclusion holds with repeated helpers and with more
+than one mark per cycle.
+
+\heading{Set-up of the proof}
+Suppose $Y\in\F\ol\BB$ contains no unmarked initial face.
+Activate each mark whose face $b=K_i+u$ lies in $Y$.
+Each $b$ belongs to only one domain by avoidance, and the
+active faces are distinct. There are at most four active
+marks, and at most two on each cycle. Call a domain
+affected if it has an active mark. Every unaffected
+domain has an option avoiding $Y$, by Section~3.
+
+\newsec{6}{The external constraints on a single row}
+Neither neighbours of an active point $u$ nor rim points
+at distance two from $u$ can be in $Y$. Otherwise $Y$
+contains an unmarked initial face. Moreover, the two-element
+neighbour sets of the active points are pairwise disjoint.
+On a single rim this follows from distance. For marks in
+different domains, a common neighbour $v$ gives rows
+$b+v,b'+v$ sharing $v$ and the two points in $b\cap b'$.
+
+\heading{Every active helper avoids $Y$ altogether}
+Every row of a helper at $u$ contains its anchor $h$,
+a neighbour of $u$ outside $Y$. To touch $Y$ it would have
+to contain three points of $Y$, hence at least two of $b$.
+It would then touch the source row $b+h$. In particular
+a helper for an active mark is unaffected.
+
+\heading{At most two active requests use any helper}
+The anchors are distinct by disjointness of neighbour sets.
+For a cyclic helper they belong to the same two-point core.
+For a paired helper they belong to its common triple $H$.
+If there were three, $H$ would be disjoint from $Y$.
+The default side at each mark contains two points of $Y$
+and the two rim neighbours of $u$. Its helper contact
+uses two points of $H$, so both neighbours belong to $H$.
+Three disjoint neighbour sets cannot fit there.
+
+\heading{Avoidance of the candidate row}
+In the notation $Axuh,Buhz$ of Section~4 each choice
+contains exactly two points of $Y$. These are $A,u$ for
+the default and $B,u$ for the switch, since $x,h,z$ are
+outside $Y$. The analogous statement holds for fixed marks.
+On an affected rim, a row touches $Y$ precisely when its
+edge contains an active point. Indeed, $Y$ contains the
+core, and the initial faces it contains are all marked.
+
+\newsec{7}{Restoring the size on each affected cycle}
+We shall supply $k_i$ rows avoiding $Y$ for each affected
+cycle. Whenever a fixed mark needs a direction we may
+choose it freely.
+
+\heading{One active mark}
+Omit $u$ and the next point $h$ in the specified direction
+from the rim, and take a perfect matching of the remaining
+path. Either choice of side completes these $k_i-1$ rows.
+
+\heading{Two active marks of the same parity}
+Use the same direction at both. Omit the two consecutive
+points as above for each mark. The two remaining paths
+are even in order, since the distances between marked
+points around the cycle are even. Use a perfect matching
+and one side per mark. The marked points have distance at
+least four in this case, and the chosen centres are at distance
+at least three. Thus the sides avoid each other, and each
+avoids the matched rows because its centre is omitted.
+
+\heading{Two active marks of opposite parity}
+Omit just the two marked points. The two paths remaining
+are even in order. Take a perfect matching on them and add
+one default side at either marked point. Count a fixed choice
+as a default throughout. This operation leaves one mark
+unused and the other obliged to keep its default.
+
+If two cycles require this last operation, they account for
+all four active marks. Choose one default in each cycle so
+that the two do not have a common helper. Such a choice
+exists since no helper receives three requests. If just one
+cycle requires the operation, fix either default there.
+
+\heading{What remains}
+Each selected flexible mark needs an option of its helper
+avoiding its side. Either choice excludes exactly one of
+the two options. A switch reverses that exclusion.
+
+\newsec{8}{Avoiding conflicts between choices}
+Start with defaults. When two requests at the same helper
+exclude opposite options, switch exactly one of them.
+At most one of the two is obliged to keep its default, so
+this is possible. There are at most two such pairs. We show
+how to make the switches so that all selected sides avoid
+one another.
+
+Each side has two faces belonging to its own cycle rows,
+and a flexible choice also has its contact face with the
+helper. Call the remaining faces free. By simplicity,
+no free face is in any domain row. Thus a contact between
+sides of different affected cycles must use a face free in
+both, except possibly for a common helper. Indeed, all
+helpers are unaffected, and no domain row shares a face
+with a row from another domain.
+
+At a common helper at least one choice is a default.
+Its helper contact cannot contain the other anchor, which
+is outside $Y$ and is not one of its rim neighbours.
+Thus even at a common helper the two contact faces differ.
+
+Every free face of a default contains its two neighbours
+outside $Y$, so free faces of defaults at different marks
+are distinct. A switched choice $Buhz$ has just one
+free face, $Buz$. It contains exactly two points of $Y$.
+It cannot coincide with a free face of a default. Further,
+a given switched face can occur at most twice. The two
+points of $Y$ on it are in the active face $b$, and there
+are just two triples of $Y$ containing a given pair.
+
+Consequently, a single switch is safe. When two switches
+are needed, four marks are in use. No default can be
+obligatory, since an obligatory default entails an unused
+mark. Switch either member of the first pair. At least
+one choice in the second pair has a different free face.
+
+Choose options of the helpers accordingly, and in each
+other unaffected domain choose an option avoiding $Y$.
+Together with the affected cycles this gives $m$ mutually
+avoiding rows avoiding $Y$. Adding $Y$ proves Theorem~2.
+\hfill$\square$
+
+\newsec{9}{The cost of sides on longer cycles}
+We prove Theorem~1. Under its second condition simply
+test the specified neighbours as in Section~3. This gives
+a larger packing or one flexible mark, as required in the
+count in Section~12. It remains to justify the first condition.
+
+Consider a rim of length $2k\ge6$.
+Two distinct sides touch precisely when they have the
+same centre, or have the same apex and adjacent centres.
+This follows by intersecting the two triples of consecutive
+points. Their contact graph is an induced subgraph of
+the circular ladder and is bipartite.
+
+A face covers at most two sides here, since three would
+form a triangle. Thus their minimum covering cost $c$
+equals their number minus the size of a maximum matching
+in the contact graph. Indeed each matched pair takes one
+face and each unmatched row one more. Conversely, assign
+each side to one covering face. The pairs assigned together
+form a matching. By Kőnig's theorem $c$ is the maximum size
+of an independent set of sides.
+
+Suppose $c>k$ and take such an independent set $I$ of
+size $c$. All these sides are simple by hypothesis. There
+is at most one per centre and both parities occur. Moreover
+at least two occupied centres are adjacent. Their sides
+must have different apices.
+
+For any two members of $I$ at centres of opposite parity
+we can omit those centres, match the remaining even paths
+and insert the two sides. If the other domains can avoid
+them both, this yields a packing of size $m+1$. Suppose
+none of these tests gives a larger packing. As in Section~3
+the two sides have a common helper and touch opposite
+options there. Comparing every member of either parity
+with a fixed member of the other, we see that \emph{all}
+of $I$ uses one helper, with option determined by parity.
+
+The adjacent centres noted above supply a flexible mark.
+We now prove $c\le k+1$. For a contradiction suppose
+$c\ge k+2$.
+
+\newsec{10}{Bounding the number of occupied centres}
+\heading{Paired helper}
+At least three centres have the same parity. Their sides
+must all touch the same row $P$ of the helper, so any two
+sides share at least two points. For length at least eight,
+two of these centres have distance at least four, impossible
+since only an apex could be common.
+
+On six points the three centres of one parity use the same
+apex $A$, since for each pair of them the rim triples have
+just one point in common. Each shared pair must be in
+$P$, as the two sides meet $P$ in triples. Thus $P$ consists
+of $A$ and the three opposite centres. A side in $I$ of
+the other parity has the other apex by adjacency, so
+meets $P$ in just one point. It cannot touch the second
+helper row, which differs from $P$ in only one point.
+
+\heading{Cyclic helper}
+Its core $K$ contains neither apex by Section~4. Every
+occupied centre needs exactly one point of $K$ in its
+rim triple, by simplicity. Each point serves at most three
+centres. Thus both points of $K$ are on the rim, $c\le6$
+and $k$ is three or four. Also every adjacent pair of
+occupied centres has a member in $K$, by Section~4.
+
+If the distance of the two points of $K$ is one or two,
+at most four centres have exactly one core point in their
+rim triple. On any arc of length three joining the core
+points, the two intermediate centres cannot both be
+occupied. For length six there are two such arcs when
+the distance is three, giving $c\le4$. On eight points
+at distance three there is at least one such arc, giving
+$c\le5$. Only distance four on eight points remains.
+
+\newsec{11}{Eight points and the square}
+Label the eight rim points cyclically $0$ to $7$ with
+$K=04$. Having six occupied centres forces them to be
+$7,0,1,3,4,5$. In the helper, the edges used by the sides
+at $1,3$ both contain $2$, by the two possible contact
+faces in Section~4. They have the same parity in that
+helper, so they are the same edge. Besides $2$, its point
+can only be a common apex $A$ of the sides at $1,3$.
+The sides at $7,5$ also have apex $A$ by adjacency at
+$0,4$. Hence their helper edge is $A6$. The edges $A2$
+and $A6$ are distinct edges of the same matching and
+share a point, a contradiction. This proves $c\le k+1$
+for all lengths at least six.
+
+\heading{Four rim points}
+For a square, sides with the same apex touch pairwise.
+Sides with different apices touch exactly at a common
+centre. Each face covers at most two sides. Cover each
+apex class in pairs, using a single additional face for a
+leftover side. When both counts are odd and the classes
+share a centre, cover those two sides together first.
+This is optimal. Without the common centre no pair can
+cross between classes, and in every other case the cost
+is half the total, rounded up.
+
+If $c>2$, there are two sides of different apices at
+adjacent centres. Otherwise either one apex is absent
+or both classes use only one common parity of centres.
+In either case two faces suffice. All sides are simple in
+the case under consideration. Test all such adjacent pairs
+for augmentation as in Section~3. If all tests fail we have
+a flexible mark, and we show on the next page that $c\le3$.
+
+\newsec{12}{The forbidden square pattern}
+If $c\ge4$, one apex class has all four centres and the
+other has at least three. Indeed, if both classes had at
+most three centres then reaching four would require three
+in each, but then there would be a shared centre. After relabeling,
+we have sides with apex $A$ at both even centres and
+apex $B$ at both odd centres.
+
+Each even side and each odd side in this pattern require
+opposite options of the same helper. All four use one
+helper, as in Section~9. For a cyclic helper its core
+must contain an endpoint of each rim edge by Section~4,
+so it consists of two opposite points. Now the rim triple
+at either remaining point contains both, impossible.
+
+For a paired helper let $P$ be the row touched by the two
+even sides. Its contact with each uses either the rim
+triple of that side or $A$ with the two odd rim points.
+Two rim triples would make $P$ the whole rim, touching
+the odd sides as well. A rim triple and the face with $A$
+would make $P$ a side itself, touching a source row.
+Thus $P$ contains $A$ with the two odd points. The other
+helper row contains $B$ with the even points. These are
+disjoint triples in two rows with union of size five.
+This contradiction proves $c\le3$.
+
+\heading{Conclusion}
+Unless we have already found a larger packing, each cycle
+with $c_i>k_i$ admits a flexible mark and has $c_i=k_i+1$.
+Take one such mark on each of those cycles. A cover of
+$\BB$ costs at most $3p+\sum_i c_i$. With the unmarked
+initial faces the cost is at most
+\[
+ 3p+\sum_i c_i+2m_c-|R|\ \le\ 3p+3m_c=3m .
+\]
+An uncovered row gives the explicit augmentation of
+Theorem~2. This proves the claimed alternative.
+\hfill$\square$
+
+\newsec{13}{Two savings on an eight-point rim}
+Take the following cores and rims, with letters denoting
+additional points. Include all eighteen cycle rows.
+\[
+\begin{array}{c|c|c}
+\text{core}&\text{rim in cyclic order}&k_i\\ \hline
+89&0\,1\,2\,3\,4\,5\,6\,7&4\\
+15&2\,0\,7\,a\,4\,6\,b\,3\,8\,c&5
+\end{array}
+\]
+Include just five more rows. The last column gives the
+index, starting at zero, of the edge in the second cycle
+whose row the indicated side touches.
+\[
+\begin{array}{c|c|c}
+\text{side on first rim} & \text{centre} & \text{outside index}\\ \hline
+0178&0&1\\
+0129&1&0\\
+1238&2&7\\
+3458&4&7\\
+4569&5&4
+\end{array}
+\]
+The two cycles avoid one another row by row. These five
+sides avoid one another and contain no initial face.
+They cost five further faces, exceeding the first cycle's
+allocation of four. The second cycle has no sides.
+
+Mark both $0$ and $4$, with anchors $1$ and $5$. The two
+positions are at distance four and point in the same cyclic
+direction. We can omit both $890$ and $894$, leaving
+sixteen initial faces. Add the five rim triples of the
+listed sides, for a cover of size $21$.
+
+Here $\nu=9$. For a direct finite check, branch at a row
+between excluding it and taking it while excluding all
+rows it touches. This gives nine, and the face shadow of
+the family gives exactly these twenty-three tetrahedra.
+Both computations are included in the repository.
+
+For a mixed example include the pair $123s,123t$ for
+fresh $s,t$. This raises $\nu$ by one. The side $1238$
+now has three outside contacts. Both marked pairs still
+qualify, illustrating the second condition of Theorem~1.
+
+\newsec{14}{Construction and verification}
+\heading{Running time}
+The side lists can be obtained by scanning the rims and
+checking membership in $\F$. We use bipartite maximum
+matching on a circular ladder, or the formula for a square.
+The tests in Sections~9 and~11 involve at most quadratically
+many pairs of sides per cycle. Each test of the other
+domains is independent across them. For the one-mark
+choice in Theorem~1, an uncovered row requires at most
+$2^4$ trials of sides before the options in the remaining
+domains can again be chosen independently. The whole
+construction is polynomial in the explicit input size.
+It does not require checking whether $m=\nu$.
+
+\heading{Relation to the product criteria}
+In the earlier matching construction~\cite{matching}
+a separation hypothesis is used on components linked by
+members blocking two domains. On the data of Section~13
+there are no such links. The first two listed sides both
+block the first cycle and prevent opposite options of the
+second cycle. Thus that separation test fails on this
+presentation. The present argument uses those opposite
+contacts to identify a face to remove. The example is about
+these particular data, without any assertion about all
+possible representations of the family.
+
+\heading{Files}
+The source, article, implementation of Theorem~1 and
+supplementary checks are available at
+\begin{center}\small\repo\end{center}
+The implementation returns a packing or a cover and tests
+the output against the input family. The checks include a
+four-mark example where an arbitrary choice of switches
+can fail. The two general proofs are written arguments
+independent of these computations.
+
+\heading{AI use}
+Javi Lopez directed the work and used OpenAI Codex (GPT-6)
+extensively in devising and checking the arguments, writing
+and testing the code, and preparing this article.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{prod} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-packing-products/blob/59f0085b074d65cf6a99e7754d628c8174ec9879/paper.pdf}{Products of maximum packings of four-sets}, 18 December 2026.
+\bibitem{matching} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-matching-domains/blob/5fadf2577bcef640d4675dd746f6d9096b46ceb2/paper.pdf}{Matching domains for packing and covering four-sets}.
+18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
