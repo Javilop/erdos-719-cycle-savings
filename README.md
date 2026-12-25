@@ -26,6 +26,8 @@ Run the following command at the repository root with Python 3.10 or later. No t
 python3 -B checks/verify.py
 ```
 
+The [verification guide](VERIFICATION-GUIDE-e9v95a.md) checks the proofs of Sections 3–12, the running time and the Section 13 comparison step by step.
+
 The general proofs are written arguments. The programs test local steps and examples, check outputs directly and reject invalid certificates. The Lean project checks the stated part of the proof. [SHA256SUMS](SHA256SUMS) lists the hashes of the release files other than the manifest itself.
 
 ## Attribution and licences
