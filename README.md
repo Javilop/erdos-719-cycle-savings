@@ -18,6 +18,10 @@ For a triple system take the family of **all** its tetrahedra. A cover of size a
 
 For all k ≥ 2, the [formal proof](formal/Rims.lean) constructs the choices in Section 7 on a rim of length 2k. It also checks the side contact criterion and the k+1 augmentation in Sections 3 and 9. The step from local choices to a simultaneous cover across cycles remains a written argument. See the [proof guide and reproduction commands](formal/README.md).
 
+## Checking the global argument
+
+[The steps beyond one rim](GUIDE-e9v95a-global.md) gives a separate treatment of the matchings across domains, the count and the running time. A short standalone check of the configuration in Section 13 is available with `python3 -I -B certify13.py`. Neither this calculation nor the Lean proof for a single rim certifies the global argument. The new note and check were prepared using OpenAI Codex.
+
 ## Reproduction
 
 Run the following command at the repository root with Python 3.10 or later. No third-party Python packages are required.
